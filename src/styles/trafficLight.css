@@ -1,0 +1,90 @@
+/* Poste del semáforo */
+.traffic-light-pole {
+    width: 20px;
+    height: 80px;
+    background-color: #2c3e50;
+    margin: 0 auto;
+    border-radius: 10px 10px 0 0;
+}
+
+/* Contenedor del semáforo */
+.traffic-light {
+    width: 180px;
+    background-color: #2c3e50;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Luces individuales */
+.light {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 15px auto;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Efecto hover en todas las luces */
+.light:hover {
+    transform: scale(1.05);
+}
+
+/* Luz roja apagada */
+.light.red {
+    background-color: #5a1a1a;
+}
+
+/* Luz amarilla apagada */
+.light.yellow {
+    background-color: #5a4a1a;
+}
+
+/* Luz verde apagada */
+.light.green {
+    background-color: #1a5a1a;
+}
+
+/* Efecto glow cuando la luz está activa */
+.light.glow {
+    box-shadow: 
+        0 0 30px currentColor,
+        0 0 60px currentColor,
+        inset 0 0 20px rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Color brillante cuando roja está activa */
+.light.red.glow {
+    background-color: #ff0000;
+    color: #ff0000;
+}
+
+/* Color brillante cuando amarilla está activa */
+.light.yellow.glow {
+    background-color: #ffff00;
+    color: #ffff00;
+}
+
+/* Color brillante cuando verde está activa */
+.light.green.glow {
+    background-color: #00ff00;
+    color: #00ff00;
+}
+
+/* Animación pulsante para la luz activa */
+.light.glow {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}

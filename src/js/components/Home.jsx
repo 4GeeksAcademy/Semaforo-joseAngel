@@ -4,25 +4,29 @@ import React from "react";
 import rigoImage from "../../img/rigo-baby.jpg";
 
 //create your first component
-const Home = () => {
-	return (
-		<div className="text-center">
-            
+import { useState } from 'react';
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
+function Home() {
+    const [color, setcolor] = useState("none")
+    return (
+        <div className="semaforo">
+			<button className="btn-red"
+			style={{backgroundColor: color === "red" ? "rgb(255, 0, 0)": "rgb(88, 0, 0)" }}
+			onClick={()=> setcolor("red")}>				
+			</button>
+
+			<button className="btn-yellow"
+			style={{backgroundColor: color === "yellow" ? "rgb(255, 255, 0)": "rgb(88, 88, 0)" }}
+			onClick={()=> setcolor("yellow")}>
+			</button>
+
+			<button className="btn-green"
+			style={{backgroundColor: color === "green" ? "rgb(0, 255, 0)": "rgb(0, 88, 0)" }}
+			onClick={()=> setcolor("green")}>
+
+			</button>
 		</div>
-	);
-};
+    );
+}
 
 export default Home;

@@ -1,4 +1,8 @@
-/* Poste del semáforo */
+/* ✅ DISEÑO: Poste del semáforo 
+   - margin: 0 auto; centra horizontalmente el elemento
+   - border-radius: 10px 10px 0 0; redondea solo esquinas superiores
+     (orden: arriba-izq, arriba-der, abajo-der, abajo-izq)
+*/
 .traffic-light-pole {
     width: 20px;
     height: 80px;
@@ -17,7 +21,13 @@
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-/* Luces individuales */
+/* 💡 ESTILOS BASE: Luces individuales
+   ✅ BUENAS PRÁCTICAS CSS:
+   - border-radius: 50%; hace círculos perfectos (importante: ancho = alto)
+   - cursor: pointer; indica que es clickeable (UX esencial)
+   - transition: all 0.3s ease; suaviza TODOS los cambios (transform, box-shadow, etc.)
+   - box-shadow: inset para sombra "hacia dentro" (efecto 3D realista)
+*/
 .light {
     width: 100px;
     height: 100px;
@@ -33,22 +43,41 @@
     transform: scale(1.05);
 }
 
+/* 🎨 COLORES APAGADOS: Estados por defecto
+   💡 TÉCNICA: Usar colores oscuros para "apagado" y brillantes para "encendido"
+   - Esto crea contraste visual claro entre estados
+   - Mejora la experiencia de usuario (feedback visual inmediato)
+*/
+
 /* Luz roja apagada */
 .light.red {
-    background-color: #5a1a1a;
+    background-color: #5a1a1a;  /* Rojo muy oscuro */
 }
 
 /* Luz amarilla apagada */
 .light.yellow {
-    background-color: #5a4a1a;
+    background-color: #5a4a1a;  /* Amarillo muy oscuro */
 }
 
 /* Luz verde apagada */
 .light.green {
-    background-color: #1a5a1a;
+    background-color: #1a5a1a;  /* Verde muy oscuro */
 }
 
-/* Efecto glow cuando la luz está activa */
+/* ⭐ EFECTO GLOW: La magia del brillo
+   💡 PATRÓN CLAVE: Múltiples box-shadows
+   
+   box-shadow: 
+       0 0 30px currentColor,    ← Glow cercano
+       0 0 60px currentColor,    ← Glow lejano (halo)
+       inset 0 0 20px white;    ← Brillo interno (efecto cristal)
+   
+   🎯 currentColor: Palabra clave CSS que toma el valor de 'color'
+   - Evita duplicar colores
+   - Muy útil para efectos reutilizables
+   
+   transform: scale(1.1); agranda ligeramente (efecto "encendido")
+*/
 .light.glow {
     box-shadow: 
         0 0 30px currentColor,
@@ -57,25 +86,47 @@
     transform: scale(1.1);
 }
 
+/* 🔥 COLORES ENCENDIDOS: Estados activos
+   💡 SELECTOR MÚTIPLE: .light.red.glow
+   - Sin espacios = elemento con TODAS las clases
+   - Especificidad alta = sobrescribe .light.red
+   
+   ¿Por qué definir 'color'?
+   - Para que 'currentColor' en box-shadow use este valor
+   - Técnica: background-color Y color iguales para glow del mismo color
+*/
+
 /* Color brillante cuando roja está activa */
 .light.red.glow {
-    background-color: #ff0000;
-    color: #ff0000;
+    background-color: #ff0000;  /* Rojo puro y brillante */
+    color: #ff0000;             /* Define currentColor para box-shadow */
 }
 
 /* Color brillante cuando amarilla está activa */
 .light.yellow.glow {
-    background-color: #ffff00;
+    background-color: #ffff00;  /* Amarillo puro */
     color: #ffff00;
 }
 
 /* Color brillante cuando verde está activa */
 .light.green.glow {
-    background-color: #00ff00;
+    background-color: #00ff00;  /* Verde puro (lime) */
     color: #00ff00;
 }
 
-/* Animación pulsante para la luz activa */
+/* 🎬 ANIMACIÓN: Efecto pulsante
+   💡 PATRÓN: @keyframes + animation
+   
+   animation: pulse 1.5s ease-in-out infinite;
+              ↑     ↑    ↑            ↑
+            nombre duración timing-fn   repetir siempre
+   
+   @keyframes define los "fotogramas" de la animación:
+   - 0%, 100%: estado inicial/final (opacity: 1 = totalmente visible)
+   - 50%: punto medio (opacity: 0.8 = ligeramente transparente)
+   
+   Resultado: luz "respira" suavemente (efecto muy profesional)
+*/
 .light.glow {
     animation: pulse 1.5s ease-in-out infinite;
 }

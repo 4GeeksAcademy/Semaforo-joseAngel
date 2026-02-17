@@ -11,12 +11,18 @@ import "../../styles/trafficLight.css";
  * - Lógica de componente más compleja
  */
 const TrafficLight = () => {
+    // ✅ PATRÓN POSITIVO: useState con valores string
+    // Este es el patrón correcto para manejar estado en React
+    // null = ninguna luz activa, 'red'/'yellow'/'green' = luz específica activa
     /**
      * Estado que guarda qué luz está activa
      * Valores posibles: 'red', 'yellow', 'green', null
      */
     const [activeLight, setActiveLight] = useState(null);
 
+    // 💡 PATRÓN CLAVE: Función Toggle
+    // Esta función implementa lógica de "toggle" - si está encendida, apagar; si no, encender
+    // Patrón MUY común en React (modales, menús, switches, etc.)
     /**
      * Función para seleccionar una luz
      * Si haces clic en la luz activa, se apaga (null)
@@ -32,6 +38,9 @@ const TrafficLight = () => {
         }
     };
 
+    // 🎯 PATRÓN AVANZADO: State Machine (Máquina de Estados)
+    // Esto es una "state machine" simple - transiciones entre estados en orden específico
+    // Muy usado en: wizards, formularios multi-paso, juegos, animaciones
     /**
      * Función para ciclar automáticamente entre luces
      * Orden: red → yellow → green → red...
@@ -60,9 +69,21 @@ const TrafficLight = () => {
                         {/* Contenedor del semáforo */}
                         <div className="traffic-light">
                             {/* 
-                                Luz Roja
-                                - onClick cambia el estado cuando se hace clic
-                                - className es condicional: si activeLight === 'red', añade 'glow'
+                                💡 PATRÓN ESENCIAL: Clases CSS Condicionales con Template Literals
+                                
+                                className={`light red ${activeLight === 'red' ? 'glow' : ''}`}
+                                          ↑           ↑                                    ↑
+                                  backticks   clase base    operador ternario para clase condicional
+                                
+                                ¿Por qué esto es importante?
+                                - Cambiar estilos según estado es FUNDAMENTAL en React
+                                - Lo usarás en: botones activos, tabs, modales, menús, formularios
+                                - Template literals (backticks) son más limpios que concatenación
+                                
+                                onClick={() => selectLight('red')}
+                                        ↑
+                                Arrow function NECESARIA para pasar argumentos
+                                Sin () =>, la función se ejecutaría inmediatamente (error común)
                             */}
                             <div 
                                 className={`light red ${activeLight === 'red' ? 'glow' : ''}`}
@@ -99,7 +120,19 @@ const TrafficLight = () => {
                             </button>
                         </div>
                         
-                        {/* Información de la luz activa */}
+                        {/* 🎨 PATRÓN: Renderizado Condicional con Ternario
+                            
+                            {activeLight ? (contenido A) : (contenido B)}
+                            
+                            Estructura:
+                            - condición ? (JSX cuando true) : (JSX cuando false)
+                            
+                            También aprende:
+                            - Inline styles: style={{color: activeLight}}
+                              ↑ Doble llave: primera para JS, segunda para objeto
+                            - String methods: activeLight.toUpperCase()
+                            - Fragment: <> ... </> para agrupar sin <div> extra
+                        */}
                         <div className="mt-3">
                             <p className="text-muted">
                                 {activeLight ? (

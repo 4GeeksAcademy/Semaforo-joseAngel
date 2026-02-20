@@ -16,7 +16,7 @@ function Home() {
 			</button>
 
 			<button className="btn-yellow"
-			style={{backgroundColor: color === "yellow" ? "rgb(255, 255, 0)": "rgb(88, 88, 0)" }}
+			style={{backgroundColor: color === "yellow" ? "rgb(206, 206, 14)": "rgb(80, 80, 6)" }}
 			onClick={()=> setcolor("yellow")}>
 			</button>
 
